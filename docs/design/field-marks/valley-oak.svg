@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>Valley oak — an acorn with a contour cut through its cap</title>
+  <g fill="#233E32" transform="rotate(24 50 50)">
+    <path d="
+      M13 46
+      C14 29 27 19 43 17
+      C45 12 45 8 43 4
+      L52 2
+      C55 6 55 12 52 17
+      C69 17 82 27 86 41
+      C88 46 86 49 82 49
+      C70 50 61 46 51 45
+      C37 43 24 47 17 49
+      C14 50 12 49 13 46 Z
+      M23 39
+      C32 35 43 33 53 34
+      C62 35 69 37 75 37
+      C67 32 60 29 51 28
+      C39 27 29 31 23 39 Z" fill-rule="evenodd"/>
+    <path d="
+      M19 56
+      C31 52 40 50 50 51
+      C61 52 70 56 81 56
+      C79 74 71 83 59 89
+      C55 91 52 93 50 96
+      C48 93 45 91 41 89
+      C27 83 20 72 19 56 Z"/>
+  </g>
+</svg>

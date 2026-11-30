@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="940" viewBox="0 0 1560 940" fill="none">
+  <rect width="1560" height="940" fill="#F8F8F4"/>
+  <text x="100" y="88" fill="#6F8068" font-family="Arial, sans-serif" font-size="13" letter-spacing="3.2">ELTON LAI-REGO  /  IDENTITY STUDY 01</text>
+  <text x="96" y="153" fill="#20231F" font-family="Georgia, serif" font-size="48">A mark with a sense of place.</text>
+  <text x="100" y="190" fill="#70736C" font-family="Arial, sans-serif" font-size="16">Three personal directions, drawn from topo lines, trail signs, and the national park tradition.</text>
+
+  <!-- Concept 1 -->
+  <rect x="96" y="235" width="432" height="600" rx="12" fill="#FEFEFC" stroke="#E4E6DF"/>
+  <text x="128" y="281" fill="#77886F" font-family="Arial, sans-serif" font-size="12" letter-spacing="2.2">01  /  TOPOGRAPHIC</text>
+  <g transform="translate(216 330)" stroke="#71836A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M105 4C157 8 198 43 205 92c8 55-20 106-67 132-42 23-105 17-139-14C-38 178-45 122-30 76-14 31 35-2 81 3"/>
+    <path d="M103 24c39 3 72 30 78 69 7 41-14 79-50 99-33 19-79 15-105-9-29-26-34-67-22-101 12-35 49-61 86-58"/>
+    <path d="M100 45c28 2 50 21 55 48 5 29-10 55-35 68-24 13-55 10-73-8-20-18-23-47-15-70 9-24 34-40 59-38"/>
+    <path d="M98 67c15 1 28 12 31 27 3 17-6 31-20 38-13 7-31 6-41-5-11-10-13-26-8-39 5-13 19-22 33-21"/>
+    <path d="M-9 121c22-2 40-12 53-28 12-15 16-32 17-52M24 203c-3-19-1-37 8-53M149 190c-19-8-32-20-41-37" opacity=".62"/>
+  </g>
+  <text x="135" y="610" fill="#252823" font-family="Georgia, serif" font-size="31">Elton Lai-Rego</text>
+  <text x="136" y="644" fill="#777A73" font-family="Arial, sans-serif" font-size="14">A quiet contour becomes an abstract E.</text>
+  <text x="136" y="669" fill="#777A73" font-family="Arial, sans-serif" font-size="14">Personal, distinctive, and rooted in place.</text>
+  <line x1="136" y1="714" x2="488" y2="714" stroke="#E6E7E1"/>
+  <text x="136" y="754" fill="#77886F" font-family="Arial, sans-serif" font-size="12" letter-spacing="1.6">BEST FOR</text>
+  <text x="136" y="783" fill="#40443D" font-family="Arial, sans-serif" font-size="14">A refined site mark and favicon.</text>
+
+  <!-- Concept 2 -->
+  <rect x="564" y="235" width="432" height="600" rx="12" fill="#FEFEFC" stroke="#E4E6DF"/>
+  <text x="596" y="281" fill="#77886F" font-family="Arial, sans-serif" font-size="12" letter-spacing="2.2">02  /  PARK EMBLEM</text>
+  <g transform="translate(674 329)">
+    <circle cx="106" cy="112" r="105" fill="#71836A"/>
+    <circle cx="106" cy="112" r="91" stroke="#F8F8F4" stroke-width="1.5" opacity=".85"/>
+    <path d="M39 132 83 80l24 27 25-37 48 62v34H39z" fill="#F8F8F4"/>
+    <circle cx="157" cy="74" r="12" fill="#D6C99D"/>
+    <path d="m55 144 31-37 21 24 25-36 43 54" stroke="#71836A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M61 147c20 11 36 12 52 4 17-8 21-25 34-28 13-3 21 4 35 16" stroke="#71836A" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M78 161c17 7 32 7 45 1 13-6 20-15 31-16" stroke="#71836A" stroke-width="1.5" stroke-linecap="round" opacity=".8"/>
+    <text x="106" y="205" fill="#F8F8F4" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" letter-spacing="2.4">DAVIS · CALIFORNIA</text>
+  </g>
+  <text x="603" y="610" fill="#252823" font-family="Georgia, serif" font-size="31">Elton Lai-Rego</text>
+  <text x="604" y="644" fill="#777A73" font-family="Arial, sans-serif" font-size="14">A trail badge with ridge, sun, and path.</text>
+  <text x="604" y="669" fill="#777A73" font-family="Arial, sans-serif" font-size="14">Warm, collected, and unmistakably outdoorsy.</text>
+  <line x1="604" y1="714" x2="956" y2="714" stroke="#E6E7E1"/>
+  <text x="604" y="754" fill="#77886F" font-family="Arial, sans-serif" font-size="12" letter-spacing="1.6">BEST FOR</text>
+  <text x="604" y="783" fill="#40443D" font-family="Arial, sans-serif" font-size="14">A memorable personal seal or avatar.</text>
+
+  <!-- Concept 3 -->
+  <rect x="1032" y="235" width="432" height="600" rx="12" fill="#FEFEFC" stroke="#E4E6DF"/>
+  <text x="1064" y="281" fill="#77886F" font-family="Arial, sans-serif" font-size="12" letter-spacing="2.2">03  /  TRAIL GLYPH</text>
+  <g transform="translate(1150 334)" stroke="#71836A" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 178 105 22l86 156" stroke-width="4"/>
+    <path d="m47 129 58-107 59 107" stroke-width="2.4"/>
+    <path d="m72 83 33-61 35 64" stroke-width="1.6"/>
+    <path d="M28 178h154" stroke-width="4"/>
+    <path d="M56 178c16-25 25-39 44-43 16-4 31 5 44 0 12-5 18-15 24-29" stroke="#F8F8F4" stroke-width="10"/>
+    <path d="M56 178c16-25 25-39 44-43 16-4 31 5 44 0 12-5 18-15 24-29" stroke-width="3.2"/>
+    <path d="M81 158h49" stroke-width="1.4" opacity=".6"/>
+  </g>
+  <text x="1071" y="610" fill="#252823" font-family="Georgia, serif" font-size="31">Elton Lai-Rego</text>
+  <text x="1072" y="644" fill="#777A73" font-family="Arial, sans-serif" font-size="14">A geometric peak crossed by a winding trail.</text>
+  <text x="1072" y="669" fill="#777A73" font-family="Arial, sans-serif" font-size="14">A crisp, modern nod to the park wayfinding.</text>
+  <line x1="1072" y1="714" x2="1424" y2="714" stroke="#E6E7E1"/>
+  <text x="1072" y="754" fill="#77886F" font-family="Arial, sans-serif" font-size="12" letter-spacing="1.6">BEST FOR</text>
+  <text x="1072" y="783" fill="#40443D" font-family="Arial, sans-serif" font-size="14">A clean, versatile icon at any size.</text>
+
+  <text x="100" y="890" fill="#92958D" font-family="Arial, sans-serif" font-size="12" letter-spacing="1.4">PALETTE  /  FIELD SAGE · WARM PAPER · GRANITE INK</text>
+</svg>

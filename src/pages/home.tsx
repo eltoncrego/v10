@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { motion, useReducedMotion, type Variants } from "motion/react";
-import { WonkyCircle } from "@/components/wonky-circle";
+import { GraniteMark } from "@/components/granite-mark";
 
 const work = [
   { start: "2025", end: "Now", company: "Frigade", role: "Senior software engineer", href: "https://frigade.com" },
@@ -86,8 +86,8 @@ export default function Home() {
       initial={reduceMotion ? false : "hidden"}
       animate="shown"
     >
-      <motion.header variants={rise} custom={0} className="flex items-center gap-4.5">
-        <WonkyCircle size={18} className="text-accent" />
+      <motion.header variants={rise} custom={0} className="flex items-center gap-3.5">
+        <GraniteMark />
         <h1 className="font-serif text-[52px] leading-[1.25] tracking-[-0.015em] text-balance [-webkit-text-stroke:0.7px_currentColor]">
           Elton Lai-Rego
         </h1>
@@ -140,7 +140,7 @@ export default function Home() {
         <div className="w-12 border-t border-line" />
         <p className="flex items-center gap-2 text-muted">
           {time} in Davis, California
-          <WonkyCircle size={9} className="text-accent" />
+          <GraniteMark size={18} />
         </p>
       </motion.footer>
     </motion.div>
