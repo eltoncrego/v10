@@ -1,7 +1,7 @@
-export function GraniteMark({ size = 48 }: { size?: number }) {
+export function SparksMark({ size = 48 }: { size?: number }) {
   return (
     <img
-      src="/granite.svg"
+      src="/two-sparks.svg"
       alt=""
       width={size}
       height={size}

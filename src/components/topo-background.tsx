@@ -10,6 +10,7 @@ uniform vec2 resolution;
 uniform float time;
 uniform float pixelRatio;
 uniform vec3 color;
+uniform float plateau;
 out vec4 outColor;
 
 float hash(vec3 p) {
@@ -34,7 +35,7 @@ float terrain(vec3 p) {
 }
 
 float contour(float v, float width) {
-  return 1.0 - min(abs(fract(v - 0.5) - 0.5) / (fwidth(v) * width), 1.0);
+  return 1.0 - min(abs(fract(v - 0.5) - 0.5) / (max(fwidth(v), 1e-4) * width), 1.0);
 }
 
 float dots(float spacing) {
@@ -45,6 +46,14 @@ float dots(float spacing) {
 void main() {
   vec2 uv = gl_FragCoord.xy / max(resolution.x, resolution.y);
   float v = terrain(vec3(uv * 3.0, time)) * 16.0;
+
+  // Flatten the terrain under the text column into a mesa; its contours bunch up at the cliff edge instead of crossing the copy.
+  vec2 css = gl_FragCoord.xy / pixelRatio;
+  float edge = (noise(vec3(css / 90.0, time)) - 0.5) * 72.0;
+  float fromCenter = abs(css.x - resolution.x / pixelRatio * 0.5) + edge;
+  float onPlateau = 1.0 - smoothstep(plateau, plateau + 96.0, fromCenter);
+  // 8.25 sits between the solid (whole) and dotted (half) contour heights, so the mesa top draws no lines.
+  v = mix(v, 8.25, onPlateau);
   float minor = contour(v, 1.0) * 0.058;
   float index = contour(v / 4.0, 1.0) * 0.115;
   float supplementary = contour(v + 0.5, 4.0) * dots(5.0) * 0.2;
@@ -83,6 +92,7 @@ export function TopoBackground() {
     const time = gl.getUniformLocation(program, "time");
     const color = gl.getUniformLocation(program, "color");
     const pixelRatio = gl.getUniformLocation(program, "pixelRatio");
+    const plateau = gl.getUniformLocation(program, "plateau");
 
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
     const darkMode = matchMedia("(prefers-color-scheme: dark)");
@@ -101,6 +111,7 @@ export function TopoBackground() {
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.uniform2f(resolution, canvas.width, canvas.height);
       gl.uniform1f(pixelRatio, dpr);
+      gl.uniform1f(plateau, canvas.parentElement!.clientWidth / 2 + 16);
       if (reducedMotion.matches) draw(0);
     };
 

@@ -1,6 +1,6 @@
-import { useEffect, useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { motion, useReducedMotion, type Variants } from "motion/react";
-import { GraniteMark } from "@/components/granite-mark";
+import { SparksMark } from "@/components/sparks-mark";
 
 const work = [
   { start: "2025", end: "Now", company: "Frigade", role: "Senior software engineer", href: "https://frigade.com" },
@@ -35,7 +35,6 @@ const bio: ReactNode[] = [
 ];
 
 const workOrder = 1 + bio.length;
-const footerOrder = workOrder + 1 + work.length;
 
 // Each element passes its position down the page as `custom`, so the cascade runs strictly top to bottom.
 const rise: Variants = {
@@ -47,23 +46,6 @@ const rise: Variants = {
     transition: { duration: 0.6, ease: [0.23, 1, 0.32, 1], delay: order * 0.06 },
   }),
 };
-
-const davisTime = new Intl.DateTimeFormat("en-US", {
-  hour: "numeric",
-  minute: "2-digit",
-  timeZone: "America/Los_Angeles",
-});
-
-function useDavisTime() {
-  const [now, setNow] = useState(() => new Date());
-
-  useEffect(() => {
-    const id = setInterval(() => setNow(new Date()), 30_000);
-    return () => clearInterval(id);
-  }, []);
-
-  return davisTime.format(now).replace(/\s/g, "").toLowerCase();
-}
 
 function TextLink({ href, children }: { href: string; children: ReactNode }) {
   return (
@@ -77,7 +59,6 @@ function TextLink({ href, children }: { href: string; children: ReactNode }) {
 }
 
 export default function Home() {
-  const time = useDavisTime();
   const reduceMotion = useReducedMotion();
 
   return (
@@ -87,7 +68,7 @@ export default function Home() {
       animate="shown"
     >
       <motion.header variants={rise} custom={0} className="flex items-center gap-3.5">
-        <GraniteMark />
+        <SparksMark />
         <h1 className="font-serif text-[52px] leading-[1.25] tracking-[-0.015em] text-balance [-webkit-text-stroke:0.7px_currentColor]">
           Elton Lai-Rego
         </h1>
@@ -135,14 +116,6 @@ export default function Home() {
           })}
         </ul>
       </section>
-
-      <motion.footer variants={rise} custom={footerOrder} className="flex flex-col gap-8">
-        <div className="w-12 border-t border-line" />
-        <p className="flex items-center gap-2 text-muted">
-          {time} in Davis, California
-          <GraniteMark size={18} />
-        </p>
-      </motion.footer>
     </motion.div>
   );
 }
