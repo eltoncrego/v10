@@ -1,78 +1,142 @@
+import { useEffect, useState, type ReactNode } from "react";
+import { motion, useReducedMotion, type Variants } from "motion/react";
 import { WonkyCircle } from "@/components/wonky-circle";
 
-const links = [
-  { label: "GitHub", href: "https://github.com/eltoncrego" },
-  { label: "LinkedIn", href: "https://linkedin.com/in/eltoncrego" },
+const work = [
+  { start: "2025", end: "Now", company: "Frigade", role: "Senior software engineer", href: "https://frigade.com" },
+  { start: "2020", end: "2025", company: "LinkedIn", role: "Senior software engineer", href: "https://linkedin.com" },
+  { start: "2020", end: "2020", company: "Gantri", role: "Software engineer", href: "https://gantri.com" },
+  { start: "2018", end: "2020", company: "Veeva", role: "Software engineer", href: "https://veeva.com" },
+  { start: "2017", end: "2018", company: "Revi Technologies", role: "Founder" },
 ];
 
-function Separator() {
+const bio: ReactNode[] = [
+  "I'm based in Davis, California.",
+  <>
+    I currently work at <TextLink href="https://frigade.com">Frigade</TextLink>{" "}
+    as a senior software engineer, building the AI assistant platform and the
+    dashboard that runs it. It's a startup, so I also do product, design,
+    infrastructure, and talk to customers.
+  </>,
+  <>
+    Before that I spent almost five years at{" "}
+    <TextLink href="https://linkedin.com">LinkedIn</TextLink> building the Jobs
+    and Skills products, and worked at{" "}
+    <TextLink href="https://gantri.com">Gantri</TextLink> and{" "}
+    <TextLink href="https://veeva.com">Veeva</TextLink>. I studied computer
+    science and business at UC Santa Cruz.
+  </>,
+  "I've also spent the last three years restoring a 1987 Porsche 911 Carrera 3.2 Targa, and I drive it to San Francisco for work.",
+  <>
+    You can find me on{" "}
+    <TextLink href="https://github.com/eltoncrego">GitHub</TextLink> and{" "}
+    <TextLink href="https://linkedin.com/in/eltoncrego">LinkedIn</TextLink>.
+  </>,
+];
+
+const workOrder = 1 + bio.length;
+const footerOrder = workOrder + 1 + work.length;
+
+// Each element passes its position down the page as `custom`, so the cascade runs strictly top to bottom.
+const rise: Variants = {
+  hidden: { opacity: 0, transform: "translateY(8px)", filter: "blur(6px)" },
+  shown: (order: number) => ({
+    opacity: 1,
+    transform: "translateY(0px)",
+    filter: "blur(0px)",
+    transition: { duration: 0.6, ease: [0.23, 1, 0.32, 1], delay: order * 0.06 },
+  }),
+};
+
+const davisTime = new Intl.DateTimeFormat("en-US", {
+  hour: "numeric",
+  minute: "2-digit",
+  timeZone: "America/Los_Angeles",
+});
+
+function useDavisTime() {
+  const [now, setNow] = useState(() => new Date());
+
+  useEffect(() => {
+    const id = setInterval(() => setNow(new Date()), 30_000);
+    return () => clearInterval(id);
+  }, []);
+
+  return davisTime.format(now).replace(/\s/g, "").toLowerCase();
+}
+
+function TextLink({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <div className="my-10 md:my-14 separator" role="separator" />
+    <a
+      href={href}
+      className="underline decoration-accent decoration-1 underline-offset-3"
+    >
+      {children}
+    </a>
   );
 }
 
 export default function Home() {
+  const time = useDavisTime();
+  const reduceMotion = useReducedMotion();
+
   return (
-    <article>
-      <header className="mb-6">
-        <h1 className="font-display font-black text-4xl md:text-5xl tracking-tight leading-tight text-foreground">
-          Elton Lai-Rego
-          <WonkyCircle
-            size={12}
-            className="text-accent inline-block align-baseline ml-[2px] -mb-[2px] md:-mb-[1px]"
-          />
-        </h1>
-      </header>
+    <motion.div
+      className="flex flex-col gap-14"
+      initial={reduceMotion ? false : "hidden"}
+      animate="shown"
+    >
+      <motion.header variants={rise} custom={0} className="flex items-center gap-2.5">
+        <WonkyCircle size={11} className="text-accent" />
+        <h1 className="text-[15px] font-medium">Elton Lai-Rego</h1>
+      </motion.header>
 
-      <Separator />
-
-      <section>
-        <p className="drop-cap font-body text-lg leading-[1.75] text-justify text-foreground">
-          A software engineer with over eight years of experience. Right
-          now I'm at{" "}
-          <a href="https://frigade.com" className="editorial-link font-bold">
-            Frigade
-          </a>
-          , building the core AI assistant platform and the dashboard that
-          powers it. I care a lot about how things look and how they feel to
-          use, and I've spent most of my career in that space between design
-          and engineering where those two things meet.
-        </p>
-        <p className="font-body text-lg leading-[1.75] text-justify text-foreground mt-5">
-          Before this I worked at LinkedIn, Gantri, and Veeva. I like making
-          software that people don't have to think too hard about.
-        </p>
+      <section className="flex flex-col gap-3.5">
+        {bio.map((paragraph, i) => (
+          <motion.p key={i} variants={rise} custom={1 + i}>
+            {paragraph}
+          </motion.p>
+        ))}
       </section>
 
-      <Separator />
-
-      <nav>
-        <ul className="space-y-3">
-          {links.map((link) => (
-            <li key={link.label} className="flex items-center gap-3">
-              <WonkyCircle size={8} className="text-accent shrink-0" />
-              <a
-                href={link.href}
-                className="editorial-link"
-                target={link.href.startsWith("mailto") ? undefined : "_blank"}
-                rel={
-                  link.href.startsWith("mailto")
-                    ? undefined
-                    : "noopener noreferrer"
-                }
+      <section className="flex flex-col gap-2.5">
+        <motion.h2 variants={rise} custom={workOrder} className="text-[15px] text-muted">
+          Work
+        </motion.h2>
+        <ul className="group">
+          {work.map((job, i) => {
+            const Row = job.href ? "a" : "div";
+            return (
+              <motion.li
+                key={job.company}
+                variants={rise}
+                custom={workOrder + 1 + i}
+                className="last:border-b last:border-line"
               >
-                {link.label}
-              </a>
-            </li>
-          ))}
+                <Row
+                  href={job.href}
+                  className="grid grid-cols-[5.5rem_minmax(0,1fr)_auto] gap-x-3 border-t border-line py-2.5 transition-opacity duration-160 group-hover:opacity-40 hover:opacity-100 focus-visible:opacity-100"
+                >
+                  <span className="text-muted">{job.start}</span>
+                  <span className="flex flex-wrap gap-x-2.5">
+                    <span className="font-medium">{job.company}</span>
+                    <span className="text-muted">{job.role}</span>
+                  </span>
+                  <span className="text-muted">{job.end}</span>
+                </Row>
+              </motion.li>
+            );
+          })}
         </ul>
-      </nav>
+      </section>
 
-      <footer className="mt-16 md:mt-24">
-        <p className="font-mono text-xs tracking-[0.15em] uppercase text-muted">
-          Davis, California
+      <motion.footer variants={rise} custom={footerOrder} className="flex flex-col gap-8">
+        <div className="w-12 border-t border-line" />
+        <p className="flex items-center gap-2 text-muted">
+          {time} in Davis, California
+          <WonkyCircle size={9} className="text-accent" />
         </p>
-      </footer>
-    </article>
+      </motion.footer>
+    </motion.div>
   );
 }
