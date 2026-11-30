@@ -7,6 +7,7 @@
   --color-line: #e8e9e5;
   --color-accent: #7c9072;
   --font-sans: "Instrument Sans", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
 }
 
 @media (prefers-color-scheme: dark) {

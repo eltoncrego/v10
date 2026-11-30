@@ -82,13 +82,15 @@ export default function Home() {
 
   return (
     <motion.div
-      className="flex flex-col gap-14"
+      className="flex flex-col gap-16"
       initial={reduceMotion ? false : "hidden"}
       animate="shown"
     >
-      <motion.header variants={rise} custom={0} className="flex items-center gap-2.5">
-        <WonkyCircle size={11} className="text-accent" />
-        <h1 className="text-[15px] font-medium">Elton Lai-Rego</h1>
+      <motion.header variants={rise} custom={0} className="flex items-center gap-4.5">
+        <WonkyCircle size={18} className="text-accent" />
+        <h1 className="font-serif text-[52px] leading-[1.25] tracking-[-0.015em] text-balance [-webkit-text-stroke:0.7px_currentColor]">
+          Elton Lai-Rego
+        </h1>
       </motion.header>
 
       <section className="flex flex-col gap-3.5">
@@ -100,7 +102,11 @@ export default function Home() {
       </section>
 
       <section className="flex flex-col gap-2.5">
-        <motion.h2 variants={rise} custom={workOrder} className="text-[15px] text-muted">
+        <motion.h2
+          variants={rise}
+          custom={workOrder}
+          className="font-serif text-[26px] leading-tight [-webkit-text-stroke:0.4px_currentColor]"
+        >
           Work
         </motion.h2>
         <ul className="group">
